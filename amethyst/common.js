@@ -109,7 +109,9 @@ function loadNowPlayingArt(cb) {
 const vol2pos = (v) => (Math.pow(10, v / 50) - 0.01) / 0.99;
 const pos2vol = (p) => 50 * Math.log(0.99 * p + 0.01) / Math.LN10;
 
-// Shared right-click menu: UI scale.
+const PROJECT_URL = 'https://github.com/brandon6475/foobar2000-amethyst';
+
+// Shared right-click menu: UI scale, panel actions, credit.
 function scaleMenu(x, y) {
 	const m = window.CreatePopupMenu();
 	const opts = [1, 1.25, 1.5, 1.75, 2];
@@ -117,6 +119,8 @@ function scaleMenu(x, y) {
 	m.AppendMenuSeparator();
 	m.AppendMenuItem(0, 101, 'Reload panel');
 	m.AppendMenuItem(0, 100, 'Configure panel...');
+	m.AppendMenuSeparator();
+	m.AppendMenuItem(0, 102, 'Amethyst by @brandon6475 (GitHub)');
 	const id = m.TrackPopupMenu(x, y);
 	if (id >= 1 && id <= opts.length) {
 		SC = opts[id - 1];
@@ -129,6 +133,8 @@ function scaleMenu(x, y) {
 		window.Reload();
 	} else if (id === 100) {
 		window.ShowConfigure();
+	} else if (id === 102) {
+		try { new ActiveXObject('WScript.Shell').Run(PROJECT_URL); } catch (e) { /* ignore */ }
 	}
 	return true;
 }
