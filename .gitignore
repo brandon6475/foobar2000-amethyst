@@ -1,0 +1,17 @@
+# Never commit a foobar2000 profile or personal data
+*.sqlite
+*.fplite
+*.fpl
+*.cfg
+*.dll
+*.exe
+configuration/
+playlists-v2.0/
+library-v2.0/
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.zip
